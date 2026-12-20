@@ -160,6 +160,61 @@ const createProduct = (req, res) => {
     });
 };
 
+// Get all products
+const getAllProducts = (req, res) => {
+
+    if (products.length === 0) {
+        return res.status(200).json({
+            success: true,
+            message: 'No products found',
+            count: 0,
+            data: []
+        });
+    }
+
+    return res.status(200).json({
+        success: true,
+        message: 'Products retrieved successfully',
+        count: products.length,
+        data: products
+    });
+};
+
+// Get product by ID
+const getProductById = (req, res) => {
+
+    const { id } = req.params;
+
+    // Validate ID
+    if (!id || typeof id !== 'string' || !id.trim()) {
+        return res.status(400).json({
+            success: false,
+            message: 'A valid product ID is required'
+        });
+    }
+
+    // Find product
+    const product = products.find(
+        item => item.id === id.trim()
+    );
+
+    // Check if product exists
+    if (!product) {
+        return res.status(404).json({
+            success: false,
+            message: 'Product not found'
+        });
+    }
+
+    return res.status(200).json({
+        success: true,
+        message: 'Product retrieved successfully',
+        data: product
+    });
+};
+
 module.exports = {
-    createProduct
+    createProduct,
+    getAllProducts,
+    getProductById
 };
